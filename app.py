@@ -26,11 +26,12 @@ TOP_K_CHUNKS = 3
 MAX_PASTED_CHARS = 12000
 
 STARTER_PROMPTS = [
-    "Summarize the key takeaways from my uploaded notes in three bullet points.",
-    "Compare supervised and unsupervised learning in plain language.",
-    "What are the most important risks or assumptions mentioned in the document?",
-    "Turn the main argument of the reference text into a concise executive brief.",
-    "Give three practical steps to prepare for a technical product demo.",
+    ("Summarize notes", "Summarize the key takeaways from my uploaded notes in three bullet points."),
+    ("Explain concepts", "Compare supervised and unsupervised learning in plain language."),
+    ("Spot risks", "What are the most important risks or assumptions mentioned in the document?"),
+    ("Demo prep", "Give three practical steps to prepare for a technical product demo."),
+    ("Metric clarity", "What is the difference between precision and recall in classification?"),
+    ("Client follow-up", "Draft a concise two-line follow-up after a client discovery call."),
 ]
 
 st.set_page_config(
@@ -59,43 +60,127 @@ st.markdown(
         border-right: 1px solid #DFDCD2;
       }
 
+      [data-testid="stSidebar"] .block-container {
+        padding-top: 1.5rem;
+        padding-bottom: 2rem;
+      }
+
       .block-container {
-        max-width: 820px;
-        padding-top: 2.2rem;
-        padding-bottom: 4rem;
+        max-width: 780px;
+        padding-top: 1.6rem;
+        padding-bottom: 6.5rem;
+      }
+
+      .studio-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 1rem;
+        padding-bottom: 1.1rem;
+        margin-bottom: 1.4rem;
+        border-bottom: 1px solid #E2DFD7;
       }
 
       .brand {
-        font-size: 0.72rem;
-        letter-spacing: 0.14em;
+        font-size: 0.7rem;
+        letter-spacing: 0.16em;
         text-transform: uppercase;
         color: #6B6A65;
-        margin-bottom: 0.35rem;
+        margin-bottom: 0.25rem;
+        font-weight: 600;
       }
 
-      h1 {
-        font-size: 1.85rem !important;
-        font-weight: 600 !important;
-        letter-spacing: -0.025em !important;
-        margin-bottom: 0.25rem !important;
-        color: #141413 !important;
+      .app-title {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #141413;
+        margin: 0;
+        line-height: 1.15;
       }
 
-      .lead {
-        font-size: 0.96rem;
-        color: #575652;
+      .app-sub {
+        font-size: 0.9rem;
+        color: #5E5D58;
+        margin: 0.3rem 0 0 0;
+      }
+
+      .mode-badge {
+        background: #FFFFFF;
+        border: 1px solid #DCDAD2;
+        border-radius: 999px;
+        padding: 0.35rem 0.8rem;
+        font-size: 0.76rem;
+        color: #3F3E3A;
+        white-space: nowrap;
+      }
+
+      .source-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
         margin-bottom: 1.25rem;
       }
 
       .source-pill {
-        display: inline-block;
-        padding: 0.18rem 0.6rem;
-        margin: 0.15rem 0.25rem 0.15rem 0;
-        border-radius: 999px;
         background: #FFFFFF;
         border: 1px solid #DCDAD2;
+        border-radius: 999px;
+        padding: 0.22rem 0.68rem;
         font-size: 0.75rem;
-        color: #3F3E3A;
+        color: #2E2D2A;
+      }
+
+      .hero-card {
+        background: #FFFFFF;
+        border: 1px solid #E2DFD7;
+        border-radius: 16px;
+        padding: 1.6rem 1.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .hero-card h3 {
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin: 0 0 0.35rem 0;
+        color: #141413;
+      }
+
+      .hero-card p {
+        font-size: 0.92rem;
+        color: #5E5D58;
+        margin: 0;
+        line-height: 1.5;
+      }
+
+      .msg-user {
+        background: #EAE6DD;
+        border: 1px solid #DDD8CE;
+        border-radius: 14px;
+        padding: 0.9rem 1.15rem;
+        margin: 0.65rem 0;
+        color: #141413;
+        line-height: 1.55;
+      }
+
+      .msg-assistant {
+        background: #FFFFFF;
+        border: 1px solid #E2DFD7;
+        border-left: 3px solid #141413;
+        border-radius: 14px;
+        padding: 1rem 1.2rem;
+        margin: 0.65rem 0;
+        color: #141413;
+        line-height: 1.6;
+      }
+
+      .msg-role {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #72706A;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
       }
 
       .stButton > button[kind="primary"] {
@@ -106,29 +191,12 @@ st.markdown(
         font-weight: 500 !important;
       }
 
-      .empty-state {
-        background: #FFFFFF;
-        border: 1px solid #E2DFD7;
-        border-radius: 14px;
-        padding: 1.6rem 1.8rem;
-        margin: 1.2rem 0 1.5rem 0;
-      }
-
-      .empty-title {
-        font-size: 1.05rem;
-        font-weight: 600;
-        margin: 0 0 0.35rem 0;
-        color: #141413;
-      }
-
-      .empty-copy {
-        font-size: 0.92rem;
-        color: #5F5E59;
-        margin: 0;
+      .stButton > button {
+        border-radius: 10px !important;
       }
 
       .footer-note {
-        margin-top: 1.5rem;
+        margin-top: 2rem;
         font-size: 0.78rem;
         color: #7A7872;
       }
@@ -152,10 +220,10 @@ def _new_conversation(title: str = "New chat") -> dict:
     }
 
 
-def _build_deck(exclude: str | None = None) -> list[str]:
+def _build_deck(exclude: str | None = None) -> list[tuple[str, str]]:
     deck = STARTER_PROMPTS.copy()
     random.shuffle(deck)
-    if exclude and len(deck) > 1 and deck[-1] == exclude:
+    if exclude and len(deck) > 1 and deck[-1][1] == exclude:
         deck[0], deck[-1] = deck[-1], deck[0]
     return deck
 
@@ -165,7 +233,7 @@ def init_state() -> None:
         first = _new_conversation()
         st.session_state["conversations"] = [first]
         st.session_state["active_chat_id"] = first["id"]
-    st.session_state.setdefault("documents", {})  # filename -> text
+    st.session_state.setdefault("documents", {})
     st.session_state.setdefault("pasted_notes", "")
     st.session_state.setdefault("last_starter", None)
     st.session_state.setdefault("queued_prompt", None)
@@ -200,17 +268,10 @@ def delete_chat(chat_id: str) -> None:
         st.session_state["active_chat_id"] = chats[0]["id"]
 
 
-def draw_starter() -> None:
-    deck = st.session_state["starter_deck"]
-    last = st.session_state["last_starter"]
-    if not deck:
-        deck = _build_deck(exclude=last)
-    prompt = deck.pop()
-    if prompt == last and len(STARTER_PROMPTS) > 1:
-        prompt = random.choice([p for p in STARTER_PROMPTS if p != last])
-    st.session_state["starter_deck"] = deck
-    st.session_state["last_starter"] = prompt
-    st.session_state["queued_prompt"] = prompt
+def queue_prompt(prompt_text: str, from_deck: bool = False) -> None:
+    if from_deck:
+        st.session_state["last_starter"] = prompt_text
+    st.session_state["queued_prompt"] = prompt_text
 
 
 def extract_file_text(uploaded_file) -> tuple[str, str | None]:
@@ -240,7 +301,10 @@ def extract_file_text(uploaded_file) -> tuple[str, str | None]:
 
 def tokenize(text: str) -> set[str]:
     words = re.findall(r"[a-zA-Z0-9]{2,}", text.lower())
-    stop = {"the", "and", "for", "that", "with", "this", "from", "are", "was", "were", "have", "what"}
+    stop = {
+        "the", "and", "for", "that", "with", "this", "from",
+        "are", "was", "were", "have", "what", "into", "your",
+    }
     return {w for w in words if w not in stop}
 
 
@@ -268,8 +332,7 @@ def retrieve_context(query: str, sources: dict[str, str]) -> list[dict]:
 
     scored = []
     for chunk in chunks:
-        c_tokens = tokenize(chunk["text"])
-        overlap = len(q_tokens & c_tokens)
+        overlap = len(q_tokens & tokenize(chunk["text"]))
         score = overlap / max(len(q_tokens), 1)
         scored.append((score, chunk))
 
@@ -279,10 +342,10 @@ def retrieve_context(query: str, sources: dict[str, str]) -> list[dict]:
 
 def format_history(messages: list[dict], limit: int = 4) -> str:
     recent = messages[-limit:]
-    lines = []
-    for m in recent:
-        role = "User" if m["role"] == "user" else "Assistant"
-        lines.append(f"{role}: {m['content']}")
+    lines = [
+        f"{'User' if m['role'] == 'user' else 'Assistant'}: {m['content']}"
+        for m in recent
+    ]
     return "\n".join(lines)
 
 
@@ -299,21 +362,19 @@ def generate_answer(prompt: str, chat_messages: list[dict]) -> tuple[str, list[d
 
     parts = []
     if matched_chunks:
-        joined = "\n---\n".join(
-            f"[{c['source']}] {c['text']}" for c in matched_chunks
-        )
+        joined = "\n---\n".join(f"[{c['source']}] {c['text']}" for c in matched_chunks)
         if mode == "Strict from files":
             parts.append(
-                "Answer the question strictly using the reference excerpts below. "
-                "If the answer is not present, say you could not find it in the provided files."
+                "Answer strictly using the reference excerpts below. "
+                "If not present, state that it is not in the provided files."
             )
         else:
             parts.append(
-                "Answer the question clearly and concisely, prioritizing the reference excerpts below."
+                "Answer clearly and concisely, prioritizing the reference excerpts below."
             )
         parts.append(f"Reference excerpts:\n{joined}")
     else:
-        parts.append("Answer the question clearly, accurately, and concisely.")
+        parts.append("Answer clearly, accurately, and concisely.")
 
     if history_text:
         parts.append(f"Recent conversation:\n{history_text}")
@@ -332,7 +393,7 @@ def generate_answer(prompt: str, chat_messages: list[dict]) -> tuple[str, list[d
 def stream_text(text: str):
     for word in text.split(" "):
         yield word + " "
-        time.sleep(0.018)
+        time.sleep(0.015)
 
 
 def export_markdown(chat: dict) -> str:
@@ -349,29 +410,35 @@ init_state()
 active_chat = get_active_chat()
 
 with st.sidebar:
-    st.markdown('<div class="brand">Ahuvbethel Studio</div>', unsafe_allow_html=True)
+    st.markdown('<div class="brand">Ahuvbethel</div>', unsafe_allow_html=True)
     if st.button("+ New chat", type="primary", use_container_width=True):
         create_chat()
         st.rerun()
 
-    st.markdown("#### Conversations")
+    st.markdown("##### History")
     for chat in st.session_state["conversations"]:
-        col_title, col_del = st.columns([5, 1])
         is_active = chat["id"] == active_chat["id"]
-        label = f"● {chat['title']}" if is_active else chat["title"]
-        if col_title.button(label, key=f"open_{chat['id']}", use_container_width=True):
+        c_open, c_del = st.columns([6, 1], vertical_alignment="center")
+        prefix = "▪ " if is_active else ""
+        if c_open.button(
+            f"{prefix}{chat['title']}",
+            key=f"open_{chat['id']}",
+            use_container_width=True,
+            type="secondary",
+        ):
             st.session_state["active_chat_id"] = chat["id"]
             st.rerun()
-        if col_del.button("×", key=f"del_{chat['id']}", help="Delete chat"):
+        if c_del.button("×", key=f"del_{chat['id']}", help="Delete thread"):
             delete_chat(chat["id"])
             st.rerun()
 
     st.divider()
-    st.markdown("#### Reference Library")
+    st.markdown("##### Sources")
     uploaded_files = st.file_uploader(
-        "Upload PDF, DOCX, TXT, MD, or CSV",
+        "Upload files",
         type=["pdf", "docx", "txt", "md", "csv"],
         accept_multiple_files=True,
+        label_visibility="collapsed",
     )
     if uploaded_files:
         for f in uploaded_files:
@@ -382,81 +449,109 @@ with st.sidebar:
                 elif text:
                     st.session_state["documents"][f.name] = text
                 else:
-                    st.warning(f"No readable text found in {f.name}.")
+                    st.warning(f"No readable text in {f.name}.")
 
-    if st.session_state["documents"]:
-        for fname in list(st.session_state["documents"].keys()):
-            c_name, c_rm = st.columns([5, 1])
-            c_name.caption(fname)
-            if c_rm.button("×", key=f"rm_{fname}", help=f"Remove {fname}"):
-                del st.session_state["documents"][fname]
-                st.rerun()
+    for fname in list(st.session_state["documents"].keys()):
+        c_name, c_rm = st.columns([6, 1], vertical_alignment="center")
+        c_name.caption(fname)
+        if c_rm.button("×", key=f"rm_{fname}", help=f"Remove {fname}"):
+            del st.session_state["documents"][fname]
+            st.rerun()
 
     st.text_area(
-        "Pasted notes",
+        "Reference notes",
         key="pasted_notes",
-        height=100,
+        height=95,
         max_chars=MAX_PASTED_CHARS,
-        placeholder="Paste extra context or study notes…",
+        placeholder="Paste notes or excerpts…",
+        label_visibility="collapsed",
     )
 
     st.divider()
-    st.markdown("#### Settings")
+    st.markdown("##### Controls")
     st.radio(
-        "Answering mode",
+        "Grounding",
         ["Grounded + general", "Strict from files"],
         key="grounding_mode",
+        label_visibility="collapsed",
     )
-    st.slider("Max response tokens", 80, 380, key="max_tokens", step=20)
+    st.slider("Max tokens", 80, 380, key="max_tokens", step=20)
 
     if active_chat["messages"]:
         st.divider()
-        st.download_button(
-            "Export JSON",
+        d1, d2 = st.columns(2)
+        d1.download_button(
+            "JSON",
             data=json.dumps(active_chat, indent=2),
             file_name=f"{active_chat['id']}-chat.json",
             mime="application/json",
             use_container_width=True,
         )
-        st.download_button(
-            "Export Markdown",
+        d2.download_button(
+            "Markdown",
             data=export_markdown(active_chat),
             file_name=f"{active_chat['id']}-chat.md",
             mime="text/markdown",
             use_container_width=True,
         )
 
-st.markdown('<div class="brand">Ahuvbethel</div>', unsafe_allow_html=True)
-st.title("Q&A Assistant")
-st.markdown(
-    '<p class="lead">Multi-turn chat with uploaded documents, ranked passage retrieval, and conversation history.</p>',
-    unsafe_allow_html=True,
-)
-
 active_sources = list(st.session_state["documents"].keys())
 if st.session_state["pasted_notes"].strip():
     active_sources.append("Pasted Notes")
+
+st.markdown(
+    f"""
+    <div class="studio-header">
+      <div>
+        <div class="brand">Ahuvbethel · Studio</div>
+        <h1 class="app-title">Q&amp;A Assistant</h1>
+        <p class="app-sub">Ask questions across multi-turn threads and uploaded reference material.</p>
+      </div>
+      <div class="mode-badge">{st.session_state["grounding_mode"]}</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 if active_sources:
     pills = "".join(f'<span class="source-pill">{s}</span>' for s in active_sources)
-    st.markdown(pills, unsafe_allow_html=True)
+    st.markdown(f'<div class="source-strip">{pills}</div>', unsafe_allow_html=True)
 
 if not active_chat["messages"]:
     st.markdown(
         """
-        <div class="empty-state">
-          <p class="empty-title">Start a conversation</p>
-          <p class="empty-copy">Upload reference files in the sidebar, paste notes, or ask a question directly below.</p>
+        <div class="hero-card">
+          <h3>What would you like to unpack?</h3>
+          <p>Attach a PDF, DOCX, TXT, MD, or CSV in the sidebar to ground answers in your own material, or start with a prompt below.</p>
         </div>
         """,
         unsafe_allow_html=True,
     )
-    st.button("Try starter prompt", on_click=draw_starter)
+
+    visible_starters = [
+        item for item in STARTER_PROMPTS if item[1] != st.session_state["last_starter"]
+    ][:4]
+    row1 = st.columns(2)
+    row2 = st.columns(2)
+    grid_cols = [row1[0], row1[1], row2[0], row2[1]]
+    for col, (title, prompt_text) in zip(grid_cols, visible_starters):
+        if col.button(title, key=f"starter_{title}", use_container_width=True):
+            queue_prompt(prompt_text, from_deck=True)
+            st.rerun()
 
 for msg in active_chat["messages"]:
-    with st.chat_message(msg["role"]):
-        st.write(msg["content"])
-        if msg["role"] == "assistant" and msg.get("sources"):
-            with st.expander("Sources used"):
+    if msg["role"] == "user":
+        st.markdown(
+            f'<div class="msg-user"><div class="msg-role">You</div>{msg["content"]}</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            f'<div class="msg-assistant"><div class="msg-role">Assistant</div>{msg["content"]}</div>',
+            unsafe_allow_html=True,
+        )
+        if msg.get("sources"):
+            with st.expander("Retrieved excerpts"):
                 for chunk in msg["sources"]:
                     st.caption(f"**{chunk['source']}**")
                     st.write(chunk["text"])
@@ -469,48 +564,54 @@ if active_chat["messages"] and active_chat["messages"][-1]["role"] == "assistant
         )
         if last_user:
             active_chat["messages"].pop()
-            with st.chat_message("assistant"):
-                try:
-                    with st.spinner("Regenerating…"):
-                        answer, chunks = generate_answer(last_user, active_chat["messages"])
-                    st.write_stream(stream_text(answer))
-                    active_chat["messages"].append(
-                        {"role": "assistant", "content": answer, "sources": chunks}
-                    )
-                except Exception:
-                    st.error("Unable to regenerate right now. Please try again.")
-            st.rerun()
+            try:
+                with st.spinner("Regenerating…"):
+                    answer, chunks = generate_answer(last_user, active_chat["messages"])
+                active_chat["messages"].append(
+                    {"role": "assistant", "content": answer, "sources": chunks}
+                )
+                st.rerun()
+            except Exception:
+                st.error("Unable to regenerate right now. Please try again.")
 
-typed_prompt = st.chat_input("Message Q&A Assistant…")
+typed_prompt = st.chat_input("Ask a question or reference your uploaded files…")
 active_prompt = typed_prompt or st.session_state.pop("queued_prompt", None)
 
 if active_prompt:
     prompt = active_prompt.strip()
     if prompt:
         if not active_chat["messages"]:
-            active_chat["title"] = prompt[:34] + ("…" if len(prompt) > 34 else "")
+            active_chat["title"] = prompt[:32] + ("…" if len(prompt) > 32 else "")
         active_chat["messages"].append({"role": "user", "content": prompt})
 
-        with st.chat_message("user"):
-            st.write(prompt)
+        st.markdown(
+            f'<div class="msg-user"><div class="msg-role">You</div>{prompt}</div>',
+            unsafe_allow_html=True,
+        )
 
-        with st.chat_message("assistant"):
-            try:
-                with st.spinner("Thinking…"):
-                    answer, chunks = generate_answer(prompt, active_chat["messages"])
-                st.write_stream(stream_text(answer))
-                if chunks:
-                    with st.expander("Sources used"):
-                        for chunk in chunks:
-                            st.caption(f"**{chunk['source']}**")
-                            st.write(chunk["text"])
-                active_chat["messages"].append(
-                    {"role": "assistant", "content": answer, "sources": chunks}
+        try:
+            with st.spinner("Thinking…"):
+                answer, chunks = generate_answer(prompt, active_chat["messages"])
+            placeholder = st.empty()
+            streamed = ""
+            for token in stream_text(answer):
+                streamed += token
+                placeholder.markdown(
+                    f'<div class="msg-assistant"><div class="msg-role">Assistant</div>{streamed}</div>',
+                    unsafe_allow_html=True,
                 )
-            except Exception:
-                st.error("Unable to answer right now. Please try again.")
+            if chunks:
+                with st.expander("Retrieved excerpts"):
+                    for chunk in chunks:
+                        st.caption(f"**{chunk['source']}**")
+                        st.write(chunk["text"])
+            active_chat["messages"].append(
+                {"role": "assistant", "content": answer, "sources": chunks}
+            )
+        except Exception:
+            st.error("Unable to answer right now. Please try again.")
 
 st.markdown(
-    f'<p class="footer-note">Model: {MODEL_ID}. Conversations persist for your current session; export anytime from the sidebar.</p>',
+    f'<p class="footer-note">Model: {MODEL_ID} · Session-scoped history · Export JSON or Markdown from the sidebar.</p>',
     unsafe_allow_html=True,
 )
