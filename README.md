@@ -1,3 +1,8 @@
-# Q&A Chatbot
+# Q&A Assistant
 
-Streamlit question-and-answer chatbot powered by the pre-trained `google/flan-t5-base` model on Hugging Face. Supports both general questions and optional pasted context.
+Multi-turn Streamlit Q&A workspace with conversation history, file uploads (PDF, DOCX, TXT, MD, CSV), and passage retrieval powered by `google/flan-t5-base`.
+
+## Run Locally
+```bash
+pip install -r requirements.txt
+streamlit run app.py
